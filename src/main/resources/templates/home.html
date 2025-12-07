@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
   <title>FastTrack Pro | Logistics Dashboard</title>
   <link rel="stylesheet" th:href="@{/css/output.css}">
 </head>
@@ -11,17 +12,8 @@
   <!-- 🌟 Header -->
   <div th:insert="layouts/header :: header"></div>
 
-  <!-- 💼 Hero Section -->
-  <section class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white text-center py-20 px-6">
-    <h1 class="text-5xl font-extrabold mb-4 tracking-tight">🚛 FastTrack - Pro</h1>
-    <p class="text-lg mb-8 max-w-2xl mx-auto">
-      Manage your logistics effortlessly — Customers, Drivers, Routes & Deliveries in one smart dashboard.
-    </p>
-    <a href="#" 
-       class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-gray-100 transition">
-      Get Started
-    </a>
-  </section>
+    <div th:replace="~{components/hero :: heroSection}"></div>
+
 
   <!-- 📊 Data Model Summary Cards -->
   <section class="py-16 px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
