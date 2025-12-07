@@ -1,0 +1,63 @@
+<div th:fragment="heroSection">
+
+    <section class="relative h-[85vh] w-full bg-cover bg-center overflow-hidden font-mono"
+             style="background-image: url('https://images.unsplash.com/photo-1544256718-3bcf237f3974?q=80&w=2071&auto=format&fit=crop');">
+
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-slate-800/90"></div>
+
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg tracking-tight">
+                FASTTRACK<span class="text-3xl"></span>
+            </h1>
+            
+            <p class="text-xl md:text-3xl text-gray-200 mb-10">
+                We are 
+                <span id="typewriter" class="text-[#00ff88] border-r-4 border-[#00ff88] pr-2 drop-shadow-[0_0_5px_rgba(0,255,136,0.8)]"></span>
+            </p>
+            
+            <button class="bg-[#00ff88] text-slate-900 font-bold py-4 px-8 rounded-lg text-lg 
+                           hover:bg-[#00cc6a] hover:scale-105 hover:shadow-[0_0_25px_rgba(0,255,136,0.6)] 
+                           transition-all duration-300 transform shadow-[0_0_15px_rgba(0,255,136,0.4)]">
+                Track My Package 📦
+            </button>
+
+        </div>
+    </section>
+
+    <script>
+        /* Small CSS trick for the blink because Tailwind's 'animate-pulse' is too soft */
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes blink-cursor {
+                0%, 100% { border-color: transparent; }
+                50% { border-color: #00ff88; }
+            }
+            #typewriter { animation: blink-cursor 0.75s step-end infinite; }
+        `;
+        document.head.appendChild(style);
+
+        /* The Typing Logic */
+        const words = ["Fast.", "Secure.", "Global.", "Reliable."];
+        let i = 0;
+        
+        function typeWriter() {
+            const heading = document.getElementById("typewriter");
+            // 1. Fade out
+            heading.style.opacity = 0;
+            heading.style.transition = "opacity 0.2s";
+
+            setTimeout(() => {
+                // 2. Change text
+                heading.textContent = words[i];
+                // 3. Fade in
+                heading.style.opacity = 1;
+                i = (i + 1) % words.length;
+            }, 200);
+        }
+
+        setInterval(typeWriter, 2500);
+        typeWriter(); 
+    </script>
+
+</div>
